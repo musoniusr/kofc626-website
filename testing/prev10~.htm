@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head><title>Preview</title>
+<style type="text/css"><!--
+*{
+        margin: 0;
+        padding: 0;
+}
+
+body{
+        background: lightblue;
+        height: 100vh;
+        width: 100vw;
+}
+
+.toggler{
+    /* ALWAYS KEEPING THE TOGGLER OR THE CHECKBOX ON TOP OF EVERYTHING :  */
+        z-index:2;
+        height: 50px;
+        width: 50px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+        opacity: 0;
+}
+
+.hamburger{
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 40px;
+        width: 40px;
+        padding: 0.6rem;
+
+    /* FOR DISPLAYING EVERY ELEMENT IN THE CENTER : */
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+}
+
+/* CREATING THE MIDDLE LINE OF THE HAMBURGER : */
+
+.hamburger > div{
+        position: relative;
+        top: 0;
+        left: 0;
+        background: white;
+        height: 2px;
+        width: 60%;
+        transition: all  0.4s ease;
+}
+
+/* CREATING THE TOP AND BOTTOM LINES :
+TOP AT -10PX ABOVE THE MIDDLE ONE AND BOTTOM ONE IS 10PX BELOW THE MIDDLE: */
+
+.hamburger > div::before,
+.hamburger > div::after{
+        content: '';
+        position: absolute;
+        top: -10px;
+        background: white;
+        width: 100%;
+        height: 2px;
+        transition: all  0.4s ease;
+}
+
+.hamburger > div::after{
+        top: 10px;
+}
+
+/* IF THE TOGGLER IS IN ITS CHECKED STATE, THEN SETTING THE BACKGROUND OF THE MIDDLE LAYER TO COMPLETE BLACK AND OPAQUE :  */
+
+.toggler:checked + .hamburger > div{
+        background: rgba(0,0,0,0);
+}
+
+.toggler:checked + .hamburger > div::before{
+        top: 0;
+        transform: rotate(45deg);
+        background: black;
+}
+
+/* AND ROTATING THE TOP AND BOTTOM LINES :  */
+
+.toggler:checked + .hamburger > div::after{
+        top: 0;
+        transform: rotate(135deg);
+        background: black;
+}
+
+
+/* MAIN MENU WITH THE WHITE BACKGROUND AND THE TEXT :  */
+
+.menu{
+        background: blue;
+        width: 0%;
+        height: 100vh;
+
+    /* APPLYING TRANSITION TO THE MENU :  */
+
+        transition: all 0.4s ease;
+}
+
+/* IF THE TOGGLER IS CHECKED, THEN INCREASE THE WIDTH OF THE MENU TO 30% , CREATING A SMOOTH EFFECT :  */
+
+.toggler:checked ~ .menu{
+        width: 30%;
+}
+
+
+/* STYLING THE LIST :  */
+
+.menu >  div > ul{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 70px;
+        padding-left: 10px;
+
+    /* HIDDEN INITIALLY  :  */
+
+        visibility: hidden;
+}
+
+.menu > div > ul > li{
+        list-style: none;
+        padding: 0.5rem;
+}
+
+.menu > div > ul > li > a{
+    color: white;
+    text-decoration: none;      /*menu test color*/
+    font-size: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* WHEN THE TOGGLER IS CHECKED, CHANGE THE VISIBILITY TO VISIBLE :  */
+
+.toggler:checked ~ .menu > div > ul{
+    transition: visibility 0.4s ease;
+    transition-delay: 0.1s;
+    visibility: visible;
+}
+
+.toggler:checked ~ .menu > div > ul > li > a:hover{
+    color: orange;
+}
+
+
+--></style>
+</head>
+<body>
+<a name="0"></a><div style="position: static;">*</div>
+<br style="clear: both">
+<a name="1"></a><br style="clear: both">
+<a name="2"></a><div style="position: static;" class="toggler">.toggler</div>
+<br style="clear: both">
+<a name="3"></a><div style="position: static;" class="hamburger">.hamburger</div>
+<br style="clear: both">
+<a name="4"></a><div style="position: static;" class="hamburger"><div style="position: static;">.hamburger > div</div></div><br style="clear: both">
+<a name="5"></a><div style="position: static;" class="hamburger"><div style="position: static;">.hamburger > div::before</div></div><br style="clear: both">
+<a name="6"></a><div style="position: static;" class="hamburger"><div style="position: static;">.hamburger > div::after</div></div><br style="clear: both">
+<a name="7"></a><div style="position: static;" class="hamburger"><div style="position: static;">.hamburger > div::after</div></div><br style="clear: both">
+<a name="8"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="hamburger"><div style="position: static;">.toggler:checked + .hamburger > div</div></div><br style="clear: both">
+<a name="9"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="hamburger"><div style="position: static;">.toggler:checked + .hamburger > div::before</div></div><br style="clear: both">
+<a name="10"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="hamburger"><div style="position: static;">.toggler:checked + .hamburger > div::after</div></div><br style="clear: both">
+<a name="11"></a><div style="position: static;" class="menu">.menu</div>
+<br style="clear: both">
+<a name="12"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="menu">.toggler:checked ~ .menu</div>
+<br style="clear: both">
+<a name="13"></a><div style="position: static;" class="menu"><div style="position: static;"><ul style="position: static;"><li>.menu > div > ul</li></ul></div></div><br style="clear: both">
+<a name="14"></a><div style="position: static;" class="menu"><div style="position: static;"><ul style="position: static;"><ul><li style="position: static;">.menu > div > ul > li</li></ul></ul></div></div><br style="clear: both">
+<a name="15"></a><div style="position: static;" class="menu"><div style="position: static;"><ul style="position: static;"><li style="position: static;"><div style="position: static;">.menu > div > ul > li > a</div>
+</li></ul></div></div><br style="clear: both">
+<a name="16"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="menu"><div style="position: static;"><ul style="position: static;"><li>.toggler:checked ~ .menu > div > ul</li></ul></div></div><br style="clear: both">
+<a name="17"></a><div style="position: static;" class="toggler"></div><div style="position: static;" class="menu"><div style="position: static;"><ul style="position: static;"><li style="position: static;"><a href="http://www.blumentals.net" target="_blank" style="position: static;">.toggler:checked ~ .menu > div > ul > li > a:hover</a></li></ul></div></div><br style="clear: both">
+
+</body></html>
