@@ -1,4 +1,5 @@
-// TEST MENU for menu-test/index.html only: opens and closes the dropdowns and the ☰ phone menu.
+// Main menu (index.html, dues.html): opens and closes the Events / About dropdowns and the ☰ phone menu.
+// The menu itself is the <nav class="dd-nav"> in each page; its styles are at the end of styles.css.
 document.addEventListener('DOMContentLoaded', function () {
     const nav = document.querySelector('.dd-nav');
     if (!nav) return;
@@ -66,6 +67,24 @@ document.addEventListener('DOMContentLoaded', function () {
         if (Math.abs(off) > 5) window.scrollBy({ top: off, behavior: 'smooth' });
     }
     window.addEventListener('scrollend', settle);
+
+    // Arriving from another page with a #section in the address (e.g. Pay Dues -> Events -> Calendar):
+    // the browser puts the section at the very top, hidden under the sticky header. Leave room for the
+    // header, and line it up again once the page has loaded (pictures above it change the page height).
+    const header = document.querySelector('header');
+    function headerRoom() {
+        document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px';
+    }
+    headerRoom();
+    window.addEventListener('resize', headerRoom);
+    if (location.hash) {
+        window.addEventListener('load', function () {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (!target) return;
+            target.scrollIntoView();
+            setTimeout(function () { target.scrollIntoView(); }, 600);
+        });
+    }
 
     nav.addEventListener('mouseleave', function () {
         nav.classList.remove('no-hover');

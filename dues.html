@@ -168,23 +168,39 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <img src="images/kofc-emblem.png" alt="" class="header-emblem">
-                <div>
-                    <h1>Knights of Columbus</h1>
-                    <h2>Council 626 - Norwalk, Ohio</h2>
-                </div>
+                <!-- the emblem + title are the "Home" link -->
+                <a href="index.html" class="home-link" title="Council 626 home page">
+                    <img src="images/kofc-emblem.png" alt="" class="header-emblem">
+                    <div>
+                        <h1>Knights of Columbus</h1>
+                        <h2>Council 626 - Norwalk, Ohio</h2>
+                    </div>
+                </a>
             </div>
-            <nav>
-                <ul>
-                    <li><a href="index.html#home">Home</a></li>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#special-events">Special Events</a></li>
-                    <li><a href="index.html#events">Regular Events</a></li>
-                    <li><a href="index.html#calendar">Calendar</a></li>
-                    <li><a href="dues.html">Pay Dues</a></li>
+            <!-- MAIN MENU: same as in index.html, but with "index.html#..." links. Change both. -->
+            <nav class="dd-nav">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰ Menu</button>
+                <ul class="menu" id="main-menu">
+                    <li class="has-sub">
+                        <button class="sub-toggle" aria-expanded="false">Events <span class="caret">▾</span></button>
+                        <ul class="submenu">
+                            <li><a href="index.html#events">Regular Events</a></li>
+                            <li><a href="index.html#special-events">Special Events</a></li>
+                            <li><a href="index.html#calendar">Calendar</a></li>
+                            <li><a href="index.html#flyers">Flyers</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#merch">Merch</a></li>
                     <li><a href="index.html#hall-rental">Hall Rental</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
-                    <li><a href="assembly823.html">Assembly 823</a></li>
+                    <li class="has-sub">
+                        <button class="sub-toggle" aria-expanded="false">About <span class="caret">▾</span></button>
+                        <ul class="submenu">
+                            <li><a href="index.html#about">About Us</a></li>
+                            <li><a href="assembly823.html">Assembly 823</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </li>
+                    <li><a class="btn-dues" href="dues.html">Pay Dues</a></li>
                 </ul>
             </nav>
         </div>
@@ -247,14 +263,17 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="index.html#about">About Us</a></li>
-                        <li><a href="index.html#special-events">Special Events</a></li>
+                        <!-- same links, same order as the main menu at the top (and the footer in index.html) -->
                         <li><a href="index.html#events">Regular Events</a></li>
+                        <li><a href="index.html#special-events">Special Events</a></li>
                         <li><a href="index.html#calendar">Calendar</a></li>
-                        <li><a href="dues.html">Pay Dues</a></li>
+                        <li><a href="index.html#flyers">Flyers</a></li>
+                        <li><a href="index.html#merch">Merch</a></li>
                         <li><a href="index.html#hall-rental">Hall Rental</a></li>
-                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
                         <li><a href="assembly823.html">Assembly 823</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="dues.html">Pay Dues</a></li>
                     </ul>
                 </div>
             </div>
@@ -273,5 +292,6 @@
             }
         });
     </script>
+    <script src="menu.js"></script>
 </body>
 </html>
