@@ -1,0 +1,183 @@
+/* TEST MENU for menu-test/index.html only. Loaded after ../styles.css; the live site does not use this file. */
+
+.test-banner {
+    background: #fff3cd;
+    color: #664d03;
+    text-align: center;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+.test-banner a { color: inherit; font-weight: 600; }
+
+/* emblem + title as the Home link (five.html) */
+.home-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+}
+.home-link:hover h1 { color: var(--secondary-color); }
+
+/* ---------- shared ---------- */
+.dd-nav .menu-toggle { display: none; }
+
+.dd-nav ul {
+    list-style: none;
+    margin: 0;
+}
+
+.dd-nav .sub-toggle {
+    background: none;
+    border: none;
+    color: var(--white);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+}
+.dd-nav .sub-toggle:hover { color: var(--secondary-color); }
+
+.dd-nav .caret {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+.dd-nav .has-sub.open .caret { transform: rotate(180deg); }
+
+.dd-nav .btn-dues {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 0.4rem 1.1rem;
+    border-radius: 4px;
+}
+.dd-nav .btn-dues:hover {
+    background: var(--white);
+    color: var(--primary-color);
+}
+
+/* ---------- computers and tablets: a row of headings with dropdown boxes ---------- */
+@media (min-width: 769px) {
+    .dd-nav .menu {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+
+    .dd-nav .has-sub { position: relative; }
+
+    .dd-nav .submenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 200px;
+        padding: 0.5rem 0;
+        margin-top: 0.5rem;
+        background: var(--white);
+        border-top: 3px solid var(--secondary-color);
+        border-radius: 0 0 6px 6px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        flex-direction: column;
+        gap: 0;
+        z-index: 200;
+    }
+    /* invisible bridge so the box doesn't close while the mouse moves down to it */
+    .dd-nav .submenu::before {
+        content: "";
+        position: absolute;
+        top: calc(-0.5rem - 3px);
+        left: 0;
+        right: 0;
+        height: 0.5rem;
+    }
+
+    .dd-nav .has-sub.open > .submenu { display: flex; }
+
+    .dd-nav .submenu a {
+        display: block;
+        color: var(--primary-color);
+        padding: 0.55rem 1.25rem;
+        white-space: nowrap;
+    }
+    .dd-nav .submenu a:hover {
+        background: var(--light-bg);
+        color: var(--accent-color);
+    }
+}
+
+/* hover opens the box too, but only where there is a real mouse */
+@media (min-width: 769px) and (hover: hover) {
+    .dd-nav:not(.no-hover) .has-sub:hover > .submenu { display: flex; }
+}
+
+/* ---------- phones: one ☰ button, the menu opens as a list ---------- */
+@media (max-width: 768px) {
+    .header-content { padding: 0.25rem 0; }
+
+    .dd-nav .menu-toggle {
+        display: block;
+        margin: 0.5rem auto 0;
+        background: transparent;
+        color: var(--white);
+        border: 2px solid var(--secondary-color);
+        border-radius: 6px;
+        padding: 0.45rem 1.4rem;
+        font: inherit;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .dd-nav .menu {
+        display: none;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 0 0;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .dd-nav.open .menu { display: flex; }
+
+    .dd-nav .menu > li { border-top: 1px solid rgba(255, 255, 255, 0.15); }
+
+    .dd-nav .menu > li > a,
+    .dd-nav .sub-toggle {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.8rem 1rem;
+        font-size: 1.05rem;
+    }
+
+    .dd-nav .submenu {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.08);
+    }
+    .dd-nav .has-sub.open > .submenu { display: flex; }
+
+    .dd-nav .submenu a {
+        display: block;
+        padding: 0.7rem 1rem 0.7rem 2.25rem;
+    }
+
+    .dd-nav .menu > li:last-child { border-top: none; }
+    .dd-nav .menu > li > a.btn-dues {
+        display: block;
+        width: auto;
+        text-align: center;
+        margin: 0.75rem 1rem;
+        padding: 0.7rem 1rem;
+    }
+}
