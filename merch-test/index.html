@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Apparel Order Form (TEST) - Knights of Columbus Council 626</title>
+    <link rel="stylesheet" href="../styles.css">
+    <!-- PROTOTYPE of a fill-in apparel order form, made Dec 13, 2026 to show Ron before adding it to the site.
+         Not linked from any page. People pay Nobil's directly: the council takes no money.
+         Items and prices: flyers/nobles order form.pdf. Nobil's details: the SHOP list below. Orders can be made any time (no due date). -->
+    <style>
+        .test-banner { background: #fff3cd; border-bottom: 2px solid #e0b100; color: #5c4400; text-align: center;
+                       padding: .6rem 1rem; font-weight: 600; }
+        .mt-hero { background: linear-gradient(135deg, var(--primary-color), #1f3d8a); color: var(--white);
+                   padding: 2.5rem 0; text-align: center; }
+        .mt-hero h1 { color: var(--white); font-size: 2.2rem; margin-bottom: .5rem; }
+        .mt-hero p { font-size: 1.1rem; opacity: .95; }
+        .mt-wrap { max-width: 1100px; margin: 0 auto; padding: 2.5rem 20px 4rem; }
+        .mt-steps { background: #f0f8ff; border-left: 5px solid var(--primary-color); border-radius: 8px;
+                    padding: 1.2rem 1.5rem; margin-bottom: 2rem; line-height: 1.7; }
+        .mt-steps ol { margin: .3rem 0 0 1.3rem; }
+        .tbd { background: #fff3cd; padding: 0 .3rem; border-radius: 3px; }
+        .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+        .mt-card { background: var(--white); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+                   border-top: 5px solid var(--secondary-color); padding: 1.25rem; display: flex; flex-direction: column; }
+        .mt-card h3 { color: var(--primary-color); font-size: 1.15rem; margin-bottom: .2rem; }
+        .mt-price { font-size: 1.6rem; font-weight: 700; color: var(--primary-color); margin-bottom: .8rem; }
+        .mt-card label, .mt-who label { display: block; font-size: .9rem; font-weight: 600; margin: .45rem 0 .2rem; color: #444; }
+        .mt-card select, .mt-card input, .mt-who input {
+            width: 100%; padding: .5rem; border: 1px solid #bbb; border-radius: 6px; font-size: 1rem; }
+        .mt-card input[type=checkbox] { width: auto; }
+        .mt-row { display: flex; gap: .6rem; }
+        .mt-row > div { flex: 1; }
+        .mt-check { display: flex !important; align-items: center; gap: .4rem; font-weight: 400 !important; cursor: pointer; }
+        .mt-small { font-size: .82rem; color: #777; }
+        .mt-add { margin-top: auto; padding-top: 1rem; }
+        .mt-btn { background: var(--primary-color); color: var(--white); border: 2px solid var(--primary-color);
+                  border-radius: 6px; padding: .65rem 1.2rem; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;
+                  text-align: center; text-decoration: none; display: inline-block; }
+        .mt-btn:hover { background: transparent; color: var(--primary-color); }
+        .mt-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .mt-btn.gold { background: var(--secondary-color); border-color: var(--secondary-color); color: #222; }
+        .mt-btn.gold:hover { background: transparent; color: #222; }
+        .mt-sheet { margin-top: 2.5rem; background: var(--white); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+                    padding: 1.5rem; border-left: 5px solid var(--primary-color); }
+        .mt-sheet h2 { color: var(--primary-color); margin-bottom: 1rem; }
+        .mt-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1rem; margin-bottom: 1.2rem; }
+        .mt-sheet table { width: 100%; border-collapse: collapse; }
+        .mt-sheet td, .mt-sheet th { padding: .5rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+        .mt-sheet th { font-size: .85rem; color: #666; }
+        .num { text-align: right; white-space: nowrap; }
+        .mt-remove { background: none; border: none; color: var(--accent-color); cursor: pointer; font-size: .9rem; text-decoration: underline; }
+        .mt-sub { text-align: right; margin: .3rem 0 0; }
+        .mt-total { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); text-align: right; margin: 1rem 0; }
+        .mt-shop { margin-top: 1rem; line-height: 1.6; }
+        .mt-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.2rem; }
+        .mt-actions > * { flex: 1 1 220px; }
+        .mt-msg { margin: .6rem 0; color: #8b0000; min-height: 1.2em; }
+        .mt-empty { color: #777; font-style: italic; }
+        .mt-added { color: #1d5c2a; font-size: .9rem; min-height: 1.2em; margin-top: .4rem; text-align: center; }
+        .print-only { display: none; }
+        .mt-which { border: 3px solid #000; padding: .4rem .6rem; margin-bottom: .6rem; text-align: center;
+                    font-size: 1.5rem; font-weight: 800; letter-spacing: .03em; }
+
+        /* Printed / saved as PDF: only the order sheet, plain black on white. */
+        @media print {
+            body { background: #fff; }
+            .test-banner, header, .mt-hero, .mt-steps, .mt-grid, .mt-actions, .mt-remove, .mt-msg, .no-print, footer { display: none !important; }
+            .print-only { display: block; }
+            .mt-wrap { padding: 0; }
+            .mt-sheet { box-shadow: none; border: none; margin: 0; padding: 0; }
+            .mt-who input { border: none; border-bottom: 1px solid #000; border-radius: 0; padding: .2rem 0; }
+            .tbd { background: none; }
+            * { color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-banner">TEST PAGE: a prototype to show Ron, not open for orders yet.</div>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="home-link" title="Council 626 home page">
+                    <img src="../images/kofc-emblem.png" alt="" class="header-emblem">
+                    <div>
+                        <h1>Knights of Columbus</h1>
+                        <h2>Council 626 - Norwalk, Ohio</h2>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="mt-hero">
+        <div class="container">
+            <h1>Council 626 Apparel Order Form</h1>
+            <p>Shirts, sweatshirts and hats, made by <span class="shop-name"></span>.</p>
+            <p>For <strong>Council 626 (3rd Degree)</strong> items only. 4th Degree (Assembly 823) items have their own
+               <a href="../flyers/4TH%20DEGREE%20KOFC%20FORM.pdf" target="_blank" style="color:inherit;text-decoration:underline">order form</a>.</p>
+        </div>
+    </section>
+
+    <div class="mt-wrap">
+        <div class="mt-steps">
+            <strong>How to order</strong>
+            <ol>
+                <li>Pick a color, size and how many, then press <strong>Add to order</strong>. Add as many items as you like.</li>
+                <li>Fill in your name, phone and email under <strong>Your order</strong>.</li>
+                <li><strong>Print it</strong> (or save it as a PDF).</li>
+                <li>Turn in the form <strong>with your payment</strong> (<span class="shop-pay"></span>), either:
+                    <ul>
+                        <li>at any Council meeting: give it to <span class="shop-collectors"></span>, or</li>
+                        <li>at <span class="shop-name"></span>, <span class="shop-address"></span>.</li>
+                    </ul>
+                    Make checks payable to: <span class="shop-checks"></span>.</li>
+            </ol>
+            XXL adds $2, XXXL adds $4. Your name on the front right chest adds $5 per shirt.
+            Orders can be made at any time.
+        </div>
+
+        <div class="mt-grid" id="products"></div>
+
+        <div class="mt-sheet" id="sheet">
+            <div class="print-only">
+                <div class="mt-which">COUNCIL 626 (3rd Degree) MERCHANDISE ORDER</div>
+                <h2 style="margin-bottom:.2rem">Knights of Columbus Council 626 - Apparel Order</h2>
+                <p style="margin:.2rem 0"><strong>Council 626 items only. This is not the 4th Degree (Assembly 823) order form.</strong></p>
+                <p class="mt-small" style="margin-bottom:1rem">Order for <span class="shop-name"></span>, from kofc626.com. Printed <span id="printed"></span>.</p>
+            </div>
+            <h2 class="no-print">Your Council 626 order</h2>
+            <div class="mt-who">
+                <div><label for="who-name">Your name</label><input id="who-name" autocomplete="name"></div>
+                <div><label for="who-phone">Phone</label><input id="who-phone" type="tel" autocomplete="tel"></div>
+                <div><label for="who-email">Email</label><input id="who-email" type="email" autocomplete="email"></div>
+            </div>
+            <div id="cart"></div>
+            <div class="mt-sub">Subtotal: <span id="subtotal">$0.00</span></div>
+            <div class="mt-sub">Ohio sales tax (<span id="taxrate"></span>): <span id="tax">$0.00</span></div>
+            <div class="mt-total">Total: <span id="total">$0.00</span></div>
+            <div class="mt-shop">
+                <strong>Turn in this form with payment</strong> (<span class="shop-pay"></span>; checks payable to <span class="shop-checks"></span>):<br>
+                at any Council meeting, to <span class="shop-collectors"></span>, or<br>
+                at <span class="shop-name"></span>, <span class="shop-address"></span>, phone <span class="shop-phone"></span>
+            </div>
+            <div class="mt-msg" id="msg"></div>
+            <div class="mt-actions">
+                <button class="mt-btn gold" id="print">Print or save as PDF</button>
+                <a class="mt-btn" id="email" href="#" style="display:none">Email this order to <span class="shop-name"></span></a>
+            </div>
+            <p class="mt-small no-print" style="margin-top:.6rem">To save a PDF: press Print, then choose "Save as PDF" as the printer.</p>
+        </div>
+    </div>
+
+<script>
+// ---- Nobil's details: fill these in when we have them. A blank shows as a highlighted "[to be set]". ----
+const SHOP = {
+    name: "Nobil's Sports & Trophies",
+    address: "8 1/2 E Seminary St, Norwalk, OH 44857",
+    phone: "(419) 668-4197",
+    email: "",            // when set, the "Email this order" button appears
+    pay: "cash or check",
+    checks: "Nobil's Sports & Trophies",
+    collectors: "Joseph Lesch or Scott Meyer",   // take forms and payment at Council meetings
+};
+// ---- Ohio sales tax, added to the total (Nobil's asked for it, Dec 2026). 0.0725 = 7.25% ----
+const TAX_RATE = 0.0725;
+// ---- Items and prices: from flyers/nobles order form.pdf ----
+const COLORS = ["Navy", "Grey", "Red", "Black"];
+const SIZES = [["S",0],["M",0],["L",0],["XL",0],["XXL",200],["XXXL",400]];
+const NAME_PRICE = 500;
+const PRODUCTS = [
+    { id: "polo",       name: "Jerzees Polo",        note: "Emblem on left chest", price: 3500, shirt: true },
+    { id: "hoodie",     name: "Hoodie Sweatshirt",   price: 3500, shirt: true },
+    { id: "crewneck",   name: "Crewneck Sweatshirt", price: 2500, shirt: true },
+    { id: "longsleeve", name: "Long Sleeve T-Shirt", price: 2000, shirt: true },
+    { id: "tshirt",     name: "T-Shirt",             price: 1500, shirt: true },
+    { id: "quarterzip", name: "1/4 Zip",             price: 2500, shirt: true },
+    { id: "hat12",      name: "Hat (basic)",         price: 1200, shirt: false },
+    { id: "hat20",      name: "Hat",                 price: 2000, shirt: false },
+];
+
+const money = c => "$" + (c / 100).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+const cleanName = s => s.replace(/[^A-Za-z0-9 .'&-]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+let cart = [];
+
+// Put the shop details into the page.
+for (const [k, v] of Object.entries({ name: SHOP.name, address: SHOP.address, phone: SHOP.phone, email: SHOP.email, pay: SHOP.pay, checks: SHOP.checks, collectors: SHOP.collectors })) {
+    document.querySelectorAll(".shop-" + k).forEach(el => {
+        el.innerHTML = v ? esc(v) : `<span class="tbd">[${({ pay: "how to pay", checks: "payee", collectors: "who collects" }[k] || k)} to be set]</span>`;
+    });
+}
+document.querySelectorAll(".shop-email-step").forEach(el => { el.textContent = SHOP.email ? ", or email it to " + SHOP.email : ""; });
+
+function product(id) { return PRODUCTS.find(x => x.id === id); }
+function unitPrice(it) {
+    const p = product(it.product);
+    let c = p.price;
+    if (p.shirt) {
+        c += SIZES.find(s => s[0] === it.size)[1];
+        if (it.name) c += NAME_PRICE;
+    }
+    return c;
+}
+function lineText(it) {
+    const p = product(it.product);
+    let t = p.name;
+    if (p.shirt) t += `, ${it.color}, ${it.size}`;
+    if (it.name) t += `, name on chest: ${it.name}`;
+    return t;
+}
+
+function renderProducts() {
+    const box = document.getElementById("products");
+    box.innerHTML = PRODUCTS.map(p => `
+        <div class="mt-card" data-id="${p.id}">
+            <h3>${p.name}</h3>
+            ${p.note ? `<div class="mt-small">${p.note}</div>` : ""}
+            <div class="mt-price">${money(p.price)}</div>
+            ${p.shirt ? `
+            <div class="mt-row">
+                <div><label>Color</label><select class="color">${COLORS.map(c => `<option>${c}</option>`).join("")}</select></div>
+                <div><label>Size</label><select class="size">${SIZES.map(s => `<option value="${s[0]}">${s[0]}${s[1] ? " (+" + money(s[1]) + ")" : ""}</option>`).join("")}</select></div>
+            </div>` : ""}
+            <label>How many</label>
+            <input type="number" class="qty" min="1" max="20" value="1">
+            ${p.shirt ? `
+            <label class="mt-check"><input type="checkbox" class="addname"> Add a name on the front right chest (+$5 each)</label>
+            <input type="text" class="name" maxlength="30" placeholder="Name to put on the shirt" style="display:none">` : ""}
+            <div class="mt-add">
+                <button class="mt-btn add">Add to order</button>
+                <div class="mt-added"></div>
+            </div>
+        </div>`).join("");
+
+    box.querySelectorAll(".addname").forEach(cb => cb.addEventListener("change", () => {
+        const n = cb.closest(".mt-card").querySelector(".name");
+        n.style.display = cb.checked ? "block" : "none";
+        if (cb.checked) n.focus();
+    }));
+    box.querySelectorAll(".add").forEach(btn => btn.addEventListener("click", () => addFromCard(btn.closest(".mt-card"))));
+}
+
+function addFromCard(card) {
+    const p = product(card.dataset.id);
+    const done = card.querySelector(".mt-added");
+    const qty = parseInt(card.querySelector(".qty").value, 10);
+    if (!(qty >= 1 && qty <= 20)) { done.style.color = "#8b0000"; done.textContent = "How many: 1 to 20."; return; }
+    const it = { product: p.id, qty };
+    if (p.shirt) {
+        it.color = card.querySelector(".color").value;
+        it.size = card.querySelector(".size").value;
+        if (card.querySelector(".addname").checked) {
+            it.name = cleanName(card.querySelector(".name").value);
+            if (!it.name) { done.style.color = "#8b0000"; done.textContent = "Type the name, or untick the box."; return; }
+        }
+    }
+    const same = cart.find(c => c.product === it.product && c.color === it.color && c.size === it.size && (c.name || "") === (it.name || ""));
+    if (same) same.qty = Math.min(20, same.qty + it.qty); else cart.push(it);
+    done.style.color = ""; done.textContent = "Added ✓";
+    setTimeout(() => { done.textContent = ""; }, 2000);
+    renderCart();
+}
+
+function subtotal() { return cart.reduce((s, it) => s + unitPrice(it) * it.qty, 0); }
+function tax() { return Math.round(subtotal() * TAX_RATE); }
+function total() { return subtotal() + tax(); }
+
+function renderCart() {
+    const box = document.getElementById("cart");
+    if (cart.length === 0) {
+        box.innerHTML = `<p class="mt-empty">Nothing added yet.</p>`;
+    } else {
+        box.innerHTML = `<table>
+            <tr><th>Item</th><th class="num">Each</th><th class="num">Qty</th><th class="num">Amount</th><th class="no-print"></th></tr>
+            ${cart.map((it, i) => {
+                const p = product(it.product);
+                let d = esc(p.name);
+                if (p.shirt) d += ` &nbsp;${it.color}, ${it.size}`;
+                if (it.name) d += `<br><span class="mt-small">Name on chest: ${esc(it.name)}</span>`;
+                const u = unitPrice(it);
+                return `<tr><td>${d}</td><td class="num">${money(u)}</td><td class="num">${it.qty}</td>
+                        <td class="num">${money(u * it.qty)}</td>
+                        <td class="num no-print"><button class="mt-remove" data-i="${i}">Remove</button></td></tr>`;
+            }).join("")}
+        </table>`;
+        box.querySelectorAll(".mt-remove").forEach(b => b.addEventListener("click", () => {
+            cart.splice(+b.dataset.i, 1); renderCart();
+        }));
+    }
+    document.getElementById("subtotal").textContent = money(subtotal());
+    document.getElementById("tax").textContent = money(tax());
+    document.getElementById("total").textContent = money(total());
+    document.getElementById("print").disabled = cart.length === 0;
+    const email = document.getElementById("email");
+    email.style.display = SHOP.email && cart.length ? "" : "none";
+    try { sessionStorage.setItem("merchCart", JSON.stringify(cart)); } catch (e) {}
+}
+
+function who() {
+    return { name: document.getElementById("who-name").value.trim(),
+             phone: document.getElementById("who-phone").value.trim(),
+             email: document.getElementById("who-email").value.trim() };
+}
+function checkWho() {
+    const w = who(), msg = document.getElementById("msg");
+    if (!w.name || (!w.phone && !w.email)) {
+        msg.textContent = "Please fill in your name and a phone number or email, so Nobil's can reach you.";
+        return null;
+    }
+    msg.textContent = "";
+    return w;
+}
+
+document.getElementById("print").addEventListener("click", () => {
+    if (!checkWho()) return;
+    document.getElementById("printed").textContent = new Date().toLocaleDateString();
+    window.print();
+});
+
+document.getElementById("email").addEventListener("click", e => {
+    e.preventDefault();
+    const w = checkWho();
+    if (!w || !SHOP.email) return;
+    const lines = cart.map(it => `${it.qty} x ${lineText(it)}  (${money(unitPrice(it))} each, ${money(unitPrice(it) * it.qty)})`);
+    const body = [
+        "Knights of Columbus Council 626 (3rd Degree) apparel order", "Council 626 items only, not the 4th Degree (Assembly 823) form.", "",
+        `Name: ${w.name}`, `Phone: ${w.phone}`, `Email: ${w.email}`, "",
+        ...lines, "", `Subtotal: ${money(subtotal())}`,
+        `Ohio sales tax (${(TAX_RATE * 100).toFixed(2)}%): ${money(tax())}`,
+        `Total: ${money(total())}`,
+    ].join("\n");
+    location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("KofC Council 626 (3rd Degree) apparel order - " + w.name)}&body=${encodeURIComponent(body)}`;
+});
+
+try { cart = JSON.parse(sessionStorage.getItem("merchCart") || "[]"); } catch (e) { cart = []; }
+if (!Array.isArray(cart)) cart = [];
+cart = cart.filter(it => { try { return unitPrice(it) > 0; } catch (e) { return false; } });
+document.getElementById("taxrate").textContent = (TAX_RATE * 100).toFixed(2) + "%";
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
